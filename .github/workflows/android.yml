@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -8,17 +9,28 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+
     env:
       VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       VITE_SUPABASE_PROJECT_ID: ${{ vars.VITE_SUPABASE_PROJECT_ID }}
+
     steps:
       - uses: actions/checkout@v4
 
       - name: Check Supabase settings
+        shell: bash
         run: |
-          # Repository variables win; otherwise a committed .env file is used.
-          [ -n "$VITE_SUPABASE_URL" ] || grep -q '^VITE_SUPABASE_URL=.' .env 2>/dev/null || { echo "::error::Add the VITE_SUPABASE_* values under Settings > Secrets and variables > Actions > Variables"; exit 1; }
+          for name in \
+            VITE_SUPABASE_URL \
+            VITE_SUPABASE_PUBLISHABLE_KEY \
+            VITE_SUPABASE_PROJECT_ID
+          do
+            if [ -z "${!name}" ] && ! grep -Eq "^${name}=.+" .env 2>/dev/null; then
+              echo "::error::Missing $name. Add it under GitHub Actions Variables or configure it in .env"
+              exit 1
+            fi
+          done
 
       - uses: actions/setup-node@v4
         with:
@@ -33,9 +45,14 @@ jobs:
 
       - name: Build web app
         run: |
-          for name in VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY VITE_SUPABASE_PROJECT_ID; do
+          for name in \
+            VITE_SUPABASE_URL \
+            VITE_SUPABASE_PUBLISHABLE_KEY \
+            VITE_SUPABASE_PROJECT_ID
+          do
             [ -n "${!name}" ] || unset "$name"
           done
+
           npm run build
 
       - name: Create Android project
