@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 95% 60%;
+    --primary-foreground: 240 10% 3.9%;
+
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 15 90% 55%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 24 95% 60%;
+
+    --radius: 1rem;
+
+    /* Custom ENQU tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(24, 95%, 60%) 0%, hsl(38, 95%, 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(15, 90%, 55%) 0%, hsl(30, 95%, 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(240, 10%, 8%) 0%, hsl(240, 10%, 5%) 100%);
+    
+    --shadow-glow: 0 0 60px hsl(24, 95%, 60%, 0.15);
+    --shadow-card: 0 4px 24px hsl(0, 0%, 0%, 0.3);
+    --shadow-elevated: 0 8px 32px hsl(0, 0%, 0%, 0.4);
+
+    --note-blue: 210 90% 60%;
+    --note-green: 160 70% 50%;
+    --note-purple: 270 70% 60%;
+    --note-pink: 330 80% 60%;
+
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 24 95% 60%;
+    --sidebar-primary-foreground: 240 10% 3.9%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-ring: 24 95% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Keep content clear of the phone's status and navigation bars */
+  .pt-safe {
+    padding-top: calc(0.75rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  }
+
+  .pb-safe {
+    padding-bottom: calc(0.5rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+
+  .pb-nav {
+    padding-bottom: calc(6rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+
+  .safe-y {
+    padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl;
+  }
+
+  .note-blue {
+    background: hsl(var(--note-blue) / 0.15);
+    border-color: hsl(var(--note-blue) / 0.3);
+  }
+
+  .note-green {
+    background: hsl(var(--note-green) / 0.15);
+    border-color: hsl(var(--note-green) / 0.3);
+  }
+
+  .note-purple {
+    background: hsl(var(--note-purple) / 0.15);
+    border-color: hsl(var(--note-purple) / 0.3);
+  }
+
+  .note-pink {
+    background: hsl(var(--note-pink) / 0.15);
+    border-color: hsl(var(--note-pink) / 0.3);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
